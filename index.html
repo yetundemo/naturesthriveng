@@ -39,7 +39,7 @@ button{font:inherit}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
 .brand{white-space:nowrap;display:flex;align-items:center;gap:14px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.55rem;letter-spacing:.02em;line-height:1}
 .logo{height:48px;width:48px;border-radius:50%;display:block;flex:none}
-.nav{display:flex;gap:34px;margin-left:auto;margin-right:12px}
+.nav{display:flex;gap:28px;margin-left:auto;margin-right:12px}
 .nav a{text-decoration:none;font-size:.9rem;letter-spacing:.06em;color:#e7ece4;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
 .nav a:hover{color:var(--gold-lt);border-color:var(--gold)}
 .cart-btn{white-space:nowrap;background:transparent;border:1px solid var(--gold);color:var(--cream);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 18px;border-radius:2px;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:46px}
@@ -126,6 +126,30 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,4.8vw,3.6rem)
 .inside span.t{font-size:.94rem;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
 .allergen{margin-top:26px;text-align:center;font-size:.92rem;color:var(--muted)}
 .allergen strong{color:var(--terracotta);font-weight:600}
+
+/* shop categories + menu rows */
+.cat{font-family:var(--serif);font-weight:600;font-size:2.1rem;color:var(--forest);margin:68px 0 8px;line-height:1.1}
+.head + .cat{margin-top:0}
+.rows{border-top:1px solid var(--gold);margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 172px 112px 172px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.rinfo h4{font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.2;color:var(--forest)}
+.rinfo p{font-size:.94rem;color:var(--muted);margin-top:2px;line-height:1.5}
+.rinfo .warn{display:block;font-size:.88rem;color:var(--terracotta);font-weight:600;margin-top:4px}
+.soon{display:inline-block;vertical-align:middle;margin-left:12px;background:var(--gold);color:var(--deep);font-family:var(--sans);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;position:relative;top:-2px}
+.rsizes .sizes{margin:0}
+.rsizes .one{font-size:.95rem;color:var(--muted)}
+.rprice{font-family:var(--serif);font-weight:600;font-size:1.75rem;color:var(--forest);text-align:right;font-variant-numeric:lining-nums}
+.ract .add,.ract .notify{width:100%;white-space:nowrap}
+.notify{background:transparent;border:1px solid var(--forest);color:var(--forest);font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;min-height:48px;padding:0 18px;border-radius:2px;cursor:pointer;transition:background .2s,color .2s}
+.notify:hover{background:var(--forest);color:var(--cream)}
+.teas{background:var(--sand)}
+.notify-box{max-width:880px;margin:0 auto 44px;border:1px solid var(--gold);background:var(--cream);padding:32px 36px;display:flex;gap:32px;align-items:center;justify-content:space-between;position:relative}
+.notify-box::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,146,47,.4);pointer-events:none}
+.notify-box b{font-family:var(--serif);font-weight:600;font-size:1.8rem;color:var(--forest);display:block;line-height:1.15;margin-bottom:6px}
+.notify-box p{color:var(--muted);font-size:.98rem}
+.notify-box p strong{color:var(--forest)}
+.notify-box a.t{color:var(--gold-ink);font-weight:600}
+.nb-btns{display:flex;flex-direction:column;gap:10px;min-width:250px;position:relative}
 
 /* flyer + chooser layout */
 .colgrid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:60px;align-items:start;max-width:1040px;margin:0 auto}
@@ -331,6 +355,16 @@ form .opt:has(input:checked){border-color:var(--forest);background:#eef3ee}
   .dbody{padding:16px 20px}
   .dfoot{padding-inline:20px}
 }
+@media (max-width:860px){
+  .cat{font-size:1.8rem;margin-top:52px}
+  .row{grid-template-columns:1fr auto;grid-template-areas:"info info" "sizes sizes" "price act";gap:10px 16px;padding:20px 0;align-items:center}
+  .rinfo{grid-area:info}.rsizes{grid-area:sizes}.rprice{grid-area:price;font-size:1.65rem;text-align:left}.ract{grid-area:act}
+  .ract .add,.ract .notify{width:auto;min-width:170px}
+  .rsizes:has(.one){display:none}
+  .row:has(.one) .rprice::after{content:attr(data-size);font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--muted);margin-left:8px}
+  .notify-box{flex-direction:column;align-items:stretch;padding:28px 22px;gap:22px;text-align:center}
+  .nb-btns{min-width:0}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer,.backdrop,.mbar,.product,.visual img,.pack{transition:none}}
 </style>
 </head>
@@ -345,7 +379,8 @@ form .opt:has(input:checked){border-color:var(--forest);background:#eef3ee}
     <nav class="nav" aria-label="Main">
       <a href="#collection">Holiday Collection</a>
       <a href="#gifting">Gifting</a>
-      <a href="#shop">Everyday Range</a>
+      <a href="#shop">Shop</a>
+      <a href="#teas">Teas</a>
       <a href="#faq">Questions</a>
     </nav>
     <button class="cart-btn" id="openCart" aria-haspopup="dialog">Your order <span class="cart-count" id="count">0</span></button>
@@ -433,9 +468,36 @@ form .opt:has(input:checked){border-color:var(--forest);background:#eef3ee}
         <div class="orn" aria-hidden="true"><i></i></div>
         <p class="eyebrow">Beyond the festive season</p>
         <h2>The everyday range</h2>
-        <p>Natural blends for daily cooking. Pick a size, add what you like, then send your order to us on WhatsApp.</p>
+        <p>Natural blends and pure spices for everyday cooking. Pick a size, add what you like, then send your order to us on WhatsApp.</p>
       </div>
+      <h3 class="cat">Spice blends</h3>
       <div class="grid" id="products"></div>
+      <div class="rows" id="rowsBlends" style="margin-top:36px"></div>
+      <h3 class="cat">Pure spices</h3>
+      <div class="rows" id="rowsPure"></div>
+    </div>
+  </section>
+
+  <!-- TEAS: coming soon -->
+  <section class="teas" id="teas">
+    <div class="wrap">
+      <div class="head">
+        <div class="orn" aria-hidden="true"><i></i></div>
+        <p class="eyebrow">Coming soon</p>
+        <h2>Wellness teas</h2>
+        <p>Four new herbal teas are on the way. Be the first to know the moment they arrive.</p>
+      </div>
+      <div class="notify-box">
+        <div>
+          <b>Be the first to know</b>
+          <p>Message us on WhatsApp on <strong id="waNum"></strong> and we will notify you as soon as the teas are ready. You can also follow <a class="t" id="igHandle" href="#" target="_blank" rel="noopener"></a> for updates.</p>
+        </div>
+        <div class="nb-btns">
+          <a class="btn btn-forest" id="notifyAll" href="#" target="_blank" rel="noopener">Notify me on WhatsApp</a>
+          <a class="btn btn-line-dark" id="igBtn" href="#" target="_blank" rel="noopener">Follow on Instagram</a>
+        </div>
+      </div>
+      <div class="rows" id="rowsTeas"></div>
     </div>
   </section>
 
@@ -620,6 +682,76 @@ const PRODUCTS = [
     blurb: "Seasoning for your pot of soup, stew or sauce, built on dry pepper and traditional Nigerian spices.",
     notes: ["Dry pepper, onion, uziza seeds, bay leaves, ehuru and more", "Contains crayfish", "Premium shaker bottle"],
     image: IMAGES.potBlend
+  },
+  /* ---- more blends (photos to come) ---- */
+  {
+    id: "pepper-soup", cat: "blends", name: "Pepper Soup Spice", line: "Natural spice blend",
+    sizes: [ { label: "100g", price: 4000 } ],
+    blurb: "An aromatic blend for a proper pot of pepper soup, with chicken, goat meat or fish.",
+    notes: []
+  },
+  {
+    id: "suya", cat: "blends", name: "Suya Spice", line: "Natural spice blend",
+    sizes: [ { label: "100g", price: 3500 } ],
+    blurb: "For suya, grilled meat, fish and barbecue. Rub it on, rest, then grill.",
+    notes: ["Contains groundnut"]
+  },
+  /* ---- pure spices ---- */
+  {
+    id: "garlic", cat: "pure", name: "Garlic Powder", line: "Pure spice",
+    sizes: [ { label: "50g", price: 1500 }, { label: "100g", price: 2500 } ], start: 1,
+    blurb: "Pure garlic powder for marinades, stews and everyday cooking.", notes: []
+  },
+  {
+    id: "ginger", cat: "pure", name: "Ginger Powder", line: "Pure spice",
+    sizes: [ { label: "50g", price: 3500 }, { label: "100g", price: 6000 } ], start: 1,
+    blurb: "Pure ground ginger for stews, marinades and teas.", notes: []
+  },
+  {
+    id: "turmeric", cat: "pure", name: "Turmeric Powder", line: "Pure spice",
+    sizes: [ { label: "50g", price: 1200 }, { label: "100g", price: 2200 } ], start: 1,
+    blurb: "Pure ground turmeric for colour and warmth in your cooking.", notes: []
+  },
+  {
+    id: "fennel", cat: "pure", name: "Fennel", line: "Pure spice",
+    sizes: [ { label: "100g", price: 2500 } ],
+    blurb: "Aromatic and lightly sweet. A pantry staple for spice blends, stews and teas.", notes: []
+  },
+  {
+    id: "fenugreek", cat: "pure", name: "Fenugreek", line: "Pure spice",
+    sizes: [ { label: "100g", price: 2500 } ],
+    blurb: "Warm and slightly bittersweet. Used in spice blends and slow-cooked dishes.", notes: []
+  },
+  {
+    id: "cinnamon", cat: "pure", name: "Cinnamon", line: "Pure spice",
+    sizes: [ { label: "100g", price: 2500 } ],
+    blurb: "A warm, sweet spice for stews, baking, teas and drinks.", notes: []
+  },
+  {
+    id: "cayenne", cat: "pure", name: "Cayenne Pepper", line: "Pure spice",
+    sizes: [ { label: "250g", price: 5000 } ],
+    blurb: "Fiery heat for soups, sauces and marinades. A little goes a long way.", notes: []
+  },
+  /* ---- teas: coming soon (no add-to-order until you remove "soon: true") ---- */
+  {
+    id: "hibiscus-tea", cat: "teas", soon: true, name: "Hibiscus Tea", line: "Wellness tea",
+    sizes: [ { label: "100g", price: 4000 } ],
+    blurb: "A deep red, tangy and refreshing tea, lovely hot or chilled.", notes: []
+  },
+  {
+    id: "immune-tea", cat: "teas", soon: true, name: "Immune Booster Tea", line: "Wellness tea",
+    sizes: [ { label: "100g", price: 4000 } ],
+    blurb: "A comforting herbal blend for your daily wellness routine.", notes: []
+  },
+  {
+    id: "digestive-tea", cat: "teas", soon: true, name: "Digestive Tea", line: "Wellness tea",
+    sizes: [ { label: "100g", price: 4000 } ],
+    blurb: "A warm, soothing herbal blend to enjoy after meals.", notes: []
+  },
+  {
+    id: "arabian-tea", cat: "teas", soon: true, name: "Arabian Tea", line: "Wellness tea",
+    sizes: [ { label: "100g", price: 5000 } ],
+    blurb: "A fragrant, warming tea blend for slow mornings and quiet evenings.", notes: []
   }
 ];
 /* ===================================================== */
@@ -667,6 +799,7 @@ const FAQ = [
   ["Where do you deliver?", "We deliver across Nigeria. The delivery fee depends on your location and is confirmed on WhatsApp before you pay."],
   ["Can I pick up my order?", `Yes. Pickup is at ${STORE.pickupLocation}. We confirm the exact address and a pickup time on WhatsApp.`],
   ["Do the blends contain allergens?", "Suya Spice contains groundnut and Pot Blend contains crayfish. Please check the label on each bottle, and message us if you have any allergy questions."],
+  ["When will the wellness teas be available?", "Our four wellness teas are coming soon. Message us on WhatsApp and we will notify you the moment they arrive."],
   ["How should I store my spices?", "Keep the bottle sealed in a cool, dry place, away from direct sunlight."]
 ];
 $("#faqList").innerHTML = FAQ.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
@@ -699,8 +832,9 @@ function updateCollectionBtn(){
 }
 updateCollectionBtn();
 
-/* everyday range */
-$("#products").innerHTML = PRODUCTS.map(p => {
+/* shop: photo cards for blends that have a photo, menu rows for everything else */
+const catOf = p => p.cat || "blends";
+function card(p){
   const st = p.start || 0;
   return `
   <article class="product" style="--tint:${p.tint};--accent:${p.accent}">
@@ -716,7 +850,35 @@ $("#products").innerHTML = PRODUCTS.map(p => {
         <button class="add" data-id="${p.id}">Add to order</button>
       </div>
     </div>
-  </article>`; }).join("");
+  </article>`;
+}
+function row(p){
+  const st = p.start || 0, z = p.sizes[st];
+  const sizesHTML = p.sizes.length > 1
+    ? `<div class="sizes" role="group" aria-label="Choose a size for ${esc(p.name)}">${p.sizes.map((s,i)=>`<button type="button" data-size="${p.id}|${i}" aria-pressed="${i===st}">${esc(s.label)}</button>`).join("")}</div>`
+    : `<span class="one">${esc(z.label)}</span>`;
+  const warn = p.notes.filter(n => /^Contains/.test(n)).map(n => `<span class="warn">${esc(n)}</span>`).join("");
+  return `
+  <div class="row">
+    <div class="rinfo"><h4>${esc(p.name)}${p.soon ? '<span class="soon">Coming soon</span>' : ""}</h4><p>${esc(p.blurb)}</p>${warn}</div>
+    <div class="rsizes">${sizesHTML}</div>
+    <div class="rprice" id="price-${p.id}" data-size="${p.sizes.length === 1 ? esc(z.label) : ""}">${naira(z.price)}</div>
+    <div class="ract">${p.soon ? `<button type="button" class="notify" data-notify="${p.id}">Notify me</button>` : `<button class="add" data-id="${p.id}">Add to order</button>`}</div>
+  </div>`;
+}
+$("#products").innerHTML  = PRODUCTS.filter(p => p.image && catOf(p) === "blends").map(card).join("");
+$("#rowsBlends").innerHTML = PRODUCTS.filter(p => !p.image && catOf(p) === "blends").map(row).join("");
+$("#rowsPure").innerHTML   = PRODUCTS.filter(p => catOf(p) === "pure").map(row).join("");
+$("#rowsTeas").innerHTML   = PRODUCTS.filter(p => catOf(p) === "teas").map(row).join("");
+
+/* "coming soon" notify-me */
+const waLink = msg => "https://wa.me/" + STORE.whatsapp + "?text=" + encodeURIComponent(msg);
+const local = "0" + STORE.whatsapp.slice(3);
+$("#waNum").textContent = local.slice(0,4) + " " + local.slice(4,7) + " " + local.slice(7);
+$("#igHandle").textContent = "@" + STORE.instagram;
+$("#igHandle").href = "https://instagram.com/" + STORE.instagram;
+$("#igBtn").href = "https://instagram.com/" + STORE.instagram;
+$("#notifyAll").href = waLink("Hello Nature's Thrive! Please notify me when your wellness teas are available.");
 
 /* cart logic. cart keys look like "product-id|sizeIndex" */
 const find = id => ALL.find(p => p.id === id);
@@ -777,13 +939,17 @@ document.addEventListener("click", e => {
   if (t.dataset.size) {
     const [id,i] = t.dataset.size.split("|"); sel[id] = +i;
     const z = find(id).sizes[+i];
-    $("#price-"+id).textContent = naira(z.price); $("#sz-"+id).textContent = z.label;
+    $("#price-"+id).textContent = naira(z.price); const szEl = $("#sz-"+id); if (szEl) szEl.textContent = z.label;
     t.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === t));
   }
   if (t.classList.contains("add")) {
     change(t.dataset.id + "|" + sel[t.dataset.id], 1);
     t.textContent = "Added"; t.classList.add("added");
     setTimeout(() => { t.textContent = "Add to order"; t.classList.remove("added"); }, 1200);
+  }
+  if (t.dataset.notify) {
+    const np = find(t.dataset.notify);
+    window.open(waLink("Hello Nature's Thrive! Please notify me when the " + np.name + " (" + np.sizes[0].label + ") is available."), "_blank");
   }
   if (t.dataset.inc) change(t.dataset.inc, 1);
   if (t.dataset.dec) change(t.dataset.dec, -1);
